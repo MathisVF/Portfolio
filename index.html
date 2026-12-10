@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mathis Verde Ferreira — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Mathis Verde Ferreira, étudiant en BTS SIO option SISR."
+    />
+    <!-- Applique le thème avant l'affichage pour éviter un flash de couleur -->
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        // écran de chargement : une fois par session de navigation
+        var seen = null;
+        try {
+          seen = sessionStorage.getItem("intro-seen");
+        } catch (e) {}
+        if (!seen)
+          document.documentElement.classList.add("has-loader", "is-loading");
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button
+      class="theme-switch"
+      type="button"
+      role="switch"
+      aria-checked="false"
+      aria-label="Mode sombre"
+    >
+      <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        ></path>
+      </svg>
+      <span class="theme-switch__track cut" aria-hidden="true"
+        ><span class="theme-switch__thumb"></span
+      ></span>
+      <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+      </svg>
+    </button>
+
+    <!-- Écran de chargement : l'œil (placé dans l'orbite de l'accueil) y est déplacé par le script -->
+    <div
+      class="loader"
+      role="progressbar"
+      aria-label="Chargement du site"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="loader__stage"></div>
+      <p class="loader__percent"><span class="loader__value">0</span>&nbsp;%</p>
+    </div>
+
+    <div class="page">
+      <div class="horizon" aria-hidden="true"></div>
+
+      <!-- L'œil du chargement vient se placer au centre, entouré des outils maîtrisés -->
+      <section class="orbit" aria-label="Langages et outils maîtrisés">
+        <svg class="orbit__ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" pathLength="100"></circle>
+        </svg>
+        <ul class="orbit__track">
+          <li class="orbit__item" style="--a: 0deg; --i: 0">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/python.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">Python</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 40deg; --i: 1">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/html.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">HTML</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 80deg; --i: 2">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/css.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">CSS</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 120deg; --i: 3">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/php.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">PHP</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 160deg; --i: 4">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo orbit__logo--mono"
+                  src="images/logos/github.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">GitHub</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 200deg; --i: 5">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/windows.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">Windows</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 240deg; --i: 6">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo orbit__logo--mono"
+                  src="images/logos/linux.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">Linux</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 280deg; --i: 7">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/pycharm.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">PyCharm</span>
+              </div>
+            </div>
+          </li>
+          <li class="orbit__item" style="--a: 320deg; --i: 8">
+            <div class="orbit__badge cut">
+              <div class="orbit__inner">
+                <img
+                  class="orbit__logo"
+                  src="images/logos/vscode.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span class="orbit__name">VS Code</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="orbit__eye">
+          <svg class="loader__eye" viewBox="0 0 240 140" aria-hidden="true">
+            <defs>
+              <radialGradient id="iris-color" cx="50%" cy="50%" r="50%">
+                <stop offset="35%" style="stop-color: var(--iris-inner)"></stop>
+                <stop
+                  offset="100%"
+                  style="stop-color: var(--iris-outer)"
+                ></stop>
+              </radialGradient>
+              <clipPath id="eye-shape">
+                <path d="M10 70 Q120 -20 230 70 Q120 160 10 70 Z"></path>
+              </clipPath>
+              <clipPath id="iris-sweep">
+                <path class="loader__sweep" d="M120 70Z"></path>
+              </clipPath>
+            </defs>
+            <path
+              class="loader__lid"
+              d="M10 70 Q120 -20 230 70 Q120 160 10 70 Z"
+            ></path>
+            <g clip-path="url(#eye-shape)">
+              <circle
+                class="loader__iris-gray"
+                cx="120"
+                cy="70"
+                r="38"
+              ></circle>
+              <circle
+                cx="120"
+                cy="70"
+                r="38"
+                fill="url(#iris-color)"
+                clip-path="url(#iris-sweep)"
+              ></circle>
+              <line
+                class="loader__iris-line"
+                x1="120.0"
+                y1="53.0"
+                x2="120.0"
+                y2="34.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="128.5"
+                y1="55.3"
+                x2="138.0"
+                y2="38.8"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="134.7"
+                y1="61.5"
+                x2="151.2"
+                y2="52.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="137.0"
+                y1="70.0"
+                x2="156.0"
+                y2="70.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="134.7"
+                y1="78.5"
+                x2="151.2"
+                y2="88.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="128.5"
+                y1="84.7"
+                x2="138.0"
+                y2="101.2"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="120.0"
+                y1="87.0"
+                x2="120.0"
+                y2="106.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="111.5"
+                y1="84.7"
+                x2="102.0"
+                y2="101.2"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="105.3"
+                y1="78.5"
+                x2="88.8"
+                y2="88.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="103.0"
+                y1="70.0"
+                x2="84.0"
+                y2="70.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="105.3"
+                y1="61.5"
+                x2="88.8"
+                y2="52.0"
+              ></line>
+              <line
+                class="loader__iris-line"
+                x1="111.5"
+                y1="55.3"
+                x2="102.0"
+                y2="38.8"
+              ></line>
+              <line
+                class="loader__radius"
+                x1="120"
+                y1="70"
+                x2="120"
+                y2="32"
+              ></line>
+              <circle class="loader__pupil" cx="120" cy="70" r="14"></circle>
+              <circle class="loader__shine" cx="127" cy="63" r="4"></circle>
+            </g>
+            <path
+              d="M10 70 Q120 -20 230 70 Q120 160 10 70 Z"
+              fill="none"
+              stroke="var(--text-soft)"
+              stroke-width="2"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </div>
+      </section>
+
+      <header class="header">
+        <h1 class="title">Mathis Verde Ferreira</h1>
+      </header>
+
+      <main class="content">
+        <section class="intro lit-line" aria-label="Présentation">
+          <p class="label">Portfolio — BTS SIO · SISR</p>
+          <p class="intro__text">
+            Étudiant en première année de BTS SIO, option SISR, à
+            MyDigitalSchool Paris.
+          </p>
+          <p class="intro__text">
+            Je cherche une alternance en support technique informatique, une
+            semaine sur deux, jusqu'à l'été 2027 ou 2028.
+          </p>
+        </section>
+      </main>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__btn" href="index.html">Accueil</a></li>
+          <li><a class="nav__btn" href="projets.html">Projets</a></li>
+          <li><a class="nav__btn" href="passions.html">Passions</a></li>
+          <li>
+            <a class="nav__btn" href="parcours.html">Parcours professionnel</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

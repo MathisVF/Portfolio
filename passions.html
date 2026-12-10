@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passions — Mathis Verde Ferreira</title>
+    <meta name="description" content="Passions de Mathis Verde Ferreira." />
+    <!-- Applique le thème avant l'affichage pour éviter un flash de couleur -->
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button
+      class="theme-switch"
+      type="button"
+      role="switch"
+      aria-checked="false"
+      aria-label="Mode sombre"
+    >
+      <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        ></path>
+      </svg>
+      <span class="theme-switch__track cut" aria-hidden="true"
+        ><span class="theme-switch__thumb"></span
+      ></span>
+      <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+      </svg>
+    </button>
+
+    <div class="page">
+      <header class="subheader">
+        <a class="subheader__name" href="index.html">Mathis Verde Ferreira</a>
+        <h1 class="subheader__title">Passions</h1>
+      </header>
+
+      <main class="section">
+        <p class="section__intro reveal">
+          Ce qui m'occupe en dehors des cours.
+        </p>
+        <ul class="grid">
+          <li class="reveal">
+            <article class="card cut">
+              <h2 class="card__title">Jeux vidéo</h2>
+              <p class="card__text">
+                Tous genres confondus. Une passion qui m'a mené jusqu'à un stage
+                d'observation chez Amplitude Studios, où j'ai participé au
+                bêta-test d'Endless Dungeon.
+              </p>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="card cut">
+              <h2 class="card__title">Compétitions esport</h2>
+              <p class="card__text">
+                Je suis la scène Rocket League et celle de League of Legends.
+                J'ai assisté à un Major Rocket League (LAN internationale) à
+                Paris La Défense Arena, puis à l'Esports World Cup 2026 pour les
+                deux jeux. Mon joueur favori : M0nkey M00n, joueur professionnel
+                français de Rocket League.
+              </p>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="card cut">
+              <h2 class="card__title">Programmation</h2>
+              <p class="card__text">
+                En dehors des cours aussi : un jeu du Loup-Garou automatisé en
+                Python et une boutique en ligne réalisée en équipe.
+              </p>
+            </article>
+          </li>
+        </ul>
+      </main>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__btn" href="index.html">Accueil</a></li>
+          <li><a class="nav__btn" href="projets.html">Projets</a></li>
+          <li><a class="nav__btn" href="passions.html">Passions</a></li>
+          <li>
+            <a class="nav__btn" href="parcours.html">Parcours professionnel</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
